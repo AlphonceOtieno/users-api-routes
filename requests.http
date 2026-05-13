@@ -1,0 +1,55 @@
+### Health Check
+GET http://localhost:5000/api/health
+
+### ==========================================
+### USERS ENDPOINTS
+### ==========================================
+
+### Get all users
+GET http://localhost:5000/api/users
+
+### Get user by ID
+GET http://localhost:5000/api/users/1
+
+### Get non-existent user
+GET http://localhost:5000/api/users/999
+
+### Create new user
+POST http://localhost:5000/api/users
+Content-Type: application/json
+
+{
+  "name": "Alice Johnson",
+  "email": "alice@example.com"
+}
+
+### Create user with missing fields
+POST http://localhost:5000/api/users
+Content-Type: application/json
+
+{
+  "name": "Bob Smith"
+}
+
+### Update user
+PUT http://localhost:5000/api/users/1
+Content-Type: application/json
+
+{
+  "name": "John Updated",
+  "email": "john.new@example.com"
+}
+
+### Update only name
+PUT http://localhost:5000/api/users/2
+Content-Type: application/json
+
+{
+  "name": "Jane Updated"
+}
+
+### Delete user
+DELETE http://localhost:5000/api/users/1
+
+### Delete non-existent user
+DELETE http://localhost:5000/api/users/999
