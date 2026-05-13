@@ -1,0 +1,43 @@
+### Variables
+@baseUrl = http://localhost:5000/api
+@email = test@example.com
+@password = password123
+
+### Register a new user
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+    "name": "Test User",
+    "email": "{{email}}",
+    "password": "{{password}}"
+}
+
+### Login
+# @name login
+POST {{baseUrl}}/users/login
+Content-Type: application/json
+
+{
+    "email": "{{email}}",
+    "password": "{{password}}"
+}
+
+### Get User Profile (Requires Token)
+@token = {{login.response.body.token}}
+
+GET {{baseUrl}}/users/profile
+Authorization: Bearer {{token}}
+
+### Get All Users (Requires Admin Role)
+# Note: You'll need to manually change a user's role to 'admin' in MongoDB to test this
+GET {{baseUrl}}/users
+Authorization: Bearer {{token}}
+
+### Validation Error Example (Missing fields)
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+    "name": "Invalid User"
+}
